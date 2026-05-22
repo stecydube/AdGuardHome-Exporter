@@ -1,6 +1,6 @@
 # AdGuard Home Exporter
 
-[![Docker Hub](https://img.shields.io/docker/pulls/jonanek/adguardhome-exporter.svg)](https://hub.docker.com/r/jonanek/adguardhome-exporter) 
+[![Docker Hub](https://img.shields.io/docker/pulls/jonanek/adguardhome-exporter.svg)](https://hub.docker.com/r/jonanek/adguardhome-exporter)
 
 Prometheus exporter for monitoring AdGuard Home instances. Supports monitoring multiple servers simultaneously.
 
@@ -54,23 +54,23 @@ ADGUARD_PASSWORDS=Password1,Password2
 
 #### Indexed variables style:
 
-| Variable                | Required | Type   | Examples                                             |
-| ----------------------- | -------- | ------ | ---------------------------------------------------- |
-| ADGUARD_URL_N           | ✅       | Direct | `http://192.168.0.8` or `https://192.168.0.8`        |
-| ADGUARD_USERNAME_N      | ✅       | Direct | `Admin`                                              |
-| ADGUARD_PASSWORD_N      | ✅       | Direct | `MyPassword`                                         |
-| ADGUARD_USERNAME_FILE_N | ✅       | Secret | `/run/secrets/username` (file path to credentials)   |
-| ADGUARD_PASSWORD_FILE_N | ✅       | Secret | `/run/secrets/password` (file path to credentials)   |
+| Variable                | Required | Type   | Examples                                           |
+| ----------------------- | -------- | ------ | -------------------------------------------------- |
+| ADGUARD_URL_N           | ✅       | Direct | `http://192.168.0.8` or `https://192.168.0.8`      |
+| ADGUARD_USERNAME_N      | ✅       | Direct | `Admin`                                            |
+| ADGUARD_PASSWORD_N      | ✅       | Direct | `MyPassword`                                       |
+| ADGUARD_USERNAME_FILE_N | ✅       | Secret | `/run/secrets/username` (file path to credentials) |
+| ADGUARD_PASSWORD_FILE_N | ✅       | Secret | `/run/secrets/password` (file path to credentials) |
 
-*Where `N` is a number (1, 2, 3, ...)*
+_Where `N` is a number (1, 2, 3, ...)_
 
 #### Comma-separated values style:
 
-| Variable                | Required | Type   | Examples                                             |
-| ----------------------- | -------- | ------ | ---------------------------------------------------- |
-| ADGUARD_URLS            | ✅       | Direct | `192.168.0.8,192.168.0.9` (comma-separated)          |
-| ADGUARD_USERNAMES       | ✅       | Direct | `Admin,Admin` (comma-separated)                      |
-| ADGUARD_PASSWORDS       | ✅       | Direct | `MyPassword,SecondPassword` (comma-separated)        |
+| Variable          | Required | Type   | Examples                                      |
+| ----------------- | -------- | ------ | --------------------------------------------- |
+| ADGUARD_URLS      | ✅       | Direct | `192.168.0.8,192.168.0.9` (comma-separated)   |
+| ADGUARD_USERNAMES | ✅       | Direct | `Admin,Admin` (comma-separated)               |
+| ADGUARD_PASSWORDS | ✅       | Direct | `MyPassword,SecondPassword` (comma-separated) |
 
 ### Optional Configuration
 
@@ -90,6 +90,7 @@ ADGUARD_PASSWORDS=Password1,Password2
 The included `compose.yaml` provides a ready-to-use setup with sample values. Credentials are stored in secret files for security.
 
 Create credential files:
+
 ```bash
 echo "admin" > instance1_username.txt
 echo "password123" > instance1_password.txt
@@ -98,6 +99,7 @@ echo "password456" > instance2_password.txt
 ```
 
 Then start the container:
+
 ```bash
 docker compose up -d
 ```

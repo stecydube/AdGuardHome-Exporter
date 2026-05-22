@@ -32,11 +32,15 @@ server.listen(config.port, async () => {
 });
 
 // Start fetch
-console.log(`[${new Date().toISOString()}] Starting initial fetch from AdGuard servers...`);
+console.log(
+  `[${new Date().toISOString()}] Starting initial fetch from AdGuard servers...`,
+);
 fetch(adguardServers);
 
 // Schedule periodic fetch
 setInterval(async () => {
-  console.log(`[${new Date().toISOString()}] Starting periodic fetch from AdGuard servers...`);
+  console.log(
+    `[${new Date().toISOString()}] Starting periodic fetch from AdGuard servers...`,
+  );
   await fetch(adguardServers);
 }, config.scrapeIntervalSeconds * 1000);

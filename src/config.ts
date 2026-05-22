@@ -21,21 +21,21 @@ function loadIndexedConfig(): Partial<Config> | null {
   const urls: string[] = [];
   const users: string[] = [];
   const passwords: string[] = [];
-  
+
   let i = 1; // Start counting at 1
   let foundAny = false;
 
   while (true) {
     // Check for ADGUARD_URL_1, ADGUARD_URL_2...
     const urlEnv = process.env[`ADGUARD_URL_${i}`];
-    
+
     // If we don't find the URL, we assume the list is finished
     if (!urlEnv) {
-      break; 
+      break;
     }
 
     foundAny = true;
-    
+
     // Process URL
     urls.push(urlEnv.startsWith("http") ? urlEnv : `http://${urlEnv}`);
 
@@ -48,7 +48,9 @@ function loadIndexedConfig(): Partial<Config> | null {
     } else if (userRaw) {
       users.push(userRaw);
     } else {
-      throw new Error(`Configuration Error: Found ADGUARD_URL_${i} but missing ADGUARD_USERNAME_${i} or ADGUARD_USERNAME_FILE_${i}`);
+      throw new Error(
+        `Configuration Error: Found ADGUARD_URL_${i} but missing ADGUARD_USERNAME_${i} or ADGUARD_USERNAME_FILE_${i}`,
+      );
     }
 
     // Process Password (Check _FILE_1 first, then _1)
@@ -60,7 +62,9 @@ function loadIndexedConfig(): Partial<Config> | null {
     } else if (passRaw) {
       passwords.push(passRaw);
     } else {
-      throw new Error(`Configuration Error: Found ADGUARD_URL_${i} but missing ADGUARD_PASSWORD_${i} or ADGUARD_PASSWORD_FILE_${i}`);
+      throw new Error(
+        `Configuration Error: Found ADGUARD_URL_${i} but missing ADGUARD_PASSWORD_${i} or ADGUARD_PASSWORD_FILE_${i}`,
+      );
     }
 
     i++;
@@ -71,7 +75,7 @@ function loadIndexedConfig(): Partial<Config> | null {
   return {
     adGuardUrls: urls,
     adGuardUsernames: users,
-    adGuardPasswords: passwords
+    adGuardPasswords: passwords,
   };
 }
 
@@ -79,7 +83,7 @@ function loadIndexedConfig(): Partial<Config> | null {
 function loadLegacyConfig(): Partial<Config> {
   const getRequiredEnvArray = (name: string): string[] => {
     const value = process.env[name];
-    if (!value) return []; 
+    if (!value) return [];
     return value.split(",");
   };
 
@@ -89,17 +93,21 @@ function loadLegacyConfig(): Partial<Config> {
 
   if (urls.length === 0) {
     // If neither indexed nor legacy config is found
-    throw new Error("No configuration found. Please set ADGUARD_URL_1 (indexed) or ADGUARD_URLS (legacy).");
+    throw new Error(
+      "No configuration found. Please set ADGUARD_URL_1 (indexed) or ADGUARD_URLS (legacy).",
+    );
   }
 
   if (urls.length !== users.length || urls.length !== passwords.length) {
     throw new Error(
-      `Legacy Configuration Error: Array lengths mismatch. Got ${urls.length} URLs, ${users.length} users, ${passwords.length} passwords.`
+      `Legacy Configuration Error: Array lengths mismatch. Got ${urls.length} URLs, ${users.length} users, ${passwords.length} passwords.`,
     );
   }
 
   return {
-    adGuardUrls: urls.map((url) => (url.startsWith("http") ? url : `http://${url}`)),
+    adGuardUrls: urls.map((url) =>
+      url.startsWith("http") ? url : `http://${url}`,
+    ),
     adGuardUsernames: users,
     adGuardPasswords: passwords,
   };
@@ -107,7 +115,9 @@ function loadLegacyConfig(): Partial<Config> {
 
 // Main Loading Logic
 const commonConfig = {
-  scrapeIntervalSeconds: process.env.SCRAPE_INTERVAL_SECONDS ? parseInt(process.env.SCRAPE_INTERVAL_SECONDS) : 30,
+  scrapeIntervalSeconds: process.env.SCRAPE_INTERVAL_SECONDS
+    ? parseInt(process.env.SCRAPE_INTERVAL_SECONDS)
+    : 30,
   port: process.env.PORT ? parseInt(process.env.PORT) : 9100,
 };
 
